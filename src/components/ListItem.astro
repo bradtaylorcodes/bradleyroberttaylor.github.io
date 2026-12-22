@@ -7,10 +7,18 @@ interface Props {
   title: string;
   description: string;
   date?: Date;
+  status?: string;
   external?: boolean;
 }
 
-const { href, title, description, date, external = false } = Astro.props;
+const {
+  href,
+  title,
+  description,
+  date,
+  status,
+  external = false,
+} = Astro.props;
 
 const Link = external ? ExternalLink : 'a';
 ---
@@ -29,6 +37,13 @@ const Link = external ? ExternalLink : 'a';
             date={date}
             format="short"
           />
+        )
+      }
+      {
+        status && (
+          <span class="shrink-0 text-sm text-neutral-500 dark:text-neutral-400">
+            {status}
+          </span>
         )
       }
     </span>

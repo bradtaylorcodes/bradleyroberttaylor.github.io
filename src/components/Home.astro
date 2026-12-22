@@ -39,11 +39,12 @@ const linkClass =
   <Section title="Projects">
     <ul class="flex flex-col">
       {
-        PROJECTS.map(({ name, description, href }) => (
+        PROJECTS.map(({ name, description, href, status }) => (
           <ListItem
             href={href}
             title={name}
             description={description}
+            status={status}
             external
           />
         ))

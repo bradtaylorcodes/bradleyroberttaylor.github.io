@@ -2,6 +2,7 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
+  --color-secondary: #757575;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }

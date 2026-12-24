@@ -26,10 +26,9 @@ const Link = external ? ExternalLink : 'a';
 <li>
   <Link
     class:list={[
-      'group block text-pretty dark:text-neutral-400',
-      external
-        ? 'text-[#757575] [&:is(:hover,:focus-visible)]:text-black motion-safe:transition-colors motion-safe:duration-180 dark:[&:is(:hover,:focus-visible)]:text-white'
-        : 'text-neutral-600',
+      'group block text-pretty text-secondary dark:text-neutral-400',
+      external &&
+        '[&:is(:hover,:focus-visible)]:text-black motion-safe:transition-colors motion-safe:duration-180 dark:[&:is(:hover,:focus-visible)]:text-white',
     ]}
     href={href}
   >
@@ -61,7 +60,7 @@ const Link = external ? ExternalLink : 'a';
     }
     {
       date && (
-        <span class="ml-1 inline-block text-sm text-neutral-500 dark:text-neutral-400">
+        <span class="ml-1 inline-block text-sm">
           · <FormattedDate date={date} format="short" />
         </span>
       )

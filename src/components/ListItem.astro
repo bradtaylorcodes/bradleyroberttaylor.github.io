@@ -25,28 +25,46 @@ const Link = external ? ExternalLink : 'a';
 
 <li>
   <Link
-    class="-mx-3 flex flex-col rounded-md px-3 py-2 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-900"
+    class:list={[
+      'group block text-pretty dark:text-neutral-400',
+      external
+        ? 'text-[#757575] [&:is(:hover,:focus-visible)]:text-black motion-safe:transition-colors motion-safe:duration-180 dark:[&:is(:hover,:focus-visible)]:text-white'
+        : 'text-neutral-600',
+    ]}
     href={href}
   >
-    <span class="flex items-baseline justify-between gap-4">
-      <span class="text-neutral-900 dark:text-white">{title}</span>
-      {
-        date && (
-          <FormattedDate
-            class="shrink-0 text-sm text-neutral-500 dark:text-neutral-400"
-            date={date}
-            format="short"
-          />
-        )
-      }
+    <span class:list={{ 'flex items-baseline gap-2.5 font-medium': external }}>
+      <span
+        class:list={[
+          'text-neutral-900 dark:text-white',
+          external
+            ? 'group-[:is(:hover,:focus-visible)]:text-black motion-safe:transition-colors motion-safe:duration-180 dark:group-[:is(:hover,:focus-visible)]:text-white'
+            : 'underline-offset-4 group-hover:underline group-focus-visible:underline',
+        ]}>{title}</span
+      >
       {
         status && (
-          <span class="shrink-0 text-sm text-neutral-500 dark:text-neutral-400">
+          <span class="text-[13px] font-normal">
+            <span aria-hidden="true" class="mr-2.5">
+              ·
+            </span>
             {status}
           </span>
         )
       }
-    </span>
-    <span class="text-neutral-500 dark:text-neutral-400">{description}</span>
+    </span>{
+      external ? (
+        <span class="mt-0.5 block">{description}</span>
+      ) : (
+        ` — ${description}`
+      )
+    }
+    {
+      date && (
+        <span class="ml-1 inline-block text-sm text-neutral-500 dark:text-neutral-400">
+          · <FormattedDate date={date} format="short" />
+        </span>
+      )
+    }
   </Link>
 </li>

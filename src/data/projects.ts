@@ -8,21 +8,18 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     name: 'Kids Do Vegas',
-    description:
-      "A searchable directory of kids' activities and family resources across Las Vegas",
+    description: 'A guide to family activities in Las Vegas',
     href: 'https://kidsdovegas.com',
     status: 'In progress',
   },
   {
     name: 'JobLens',
-    description:
-      'An LLM-backed API that turns job postings into structured JSON, with 100% accuracy on an 8-posting eval suite at about $0.007 a request',
+    description: 'An API that turns job postings into structured JSON',
     href: 'https://github.com/bradtaylorcodes/joblens',
   },
   {
     name: 'SmoothSail',
-    description:
-      'An open-source, self-hosted feature-flag platform I co-created, with real-time updates over NATS and Server-Sent Events',
+    description: 'Open-source feature flags with real-time updates',
     href: 'https://smooth-sail.github.io/',
   },
 ];

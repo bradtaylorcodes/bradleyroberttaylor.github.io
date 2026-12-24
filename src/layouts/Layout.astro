@@ -13,9 +13,21 @@ const props = Astro.props;
 
 <BaseLayout {...props}>
   <div
-    class="flex w-full justify-center px-6 pt-16 pb-12 sm:px-12 sm:pt-24 sm:pb-16 md:px-24 md:pt-32 md:pb-24"
+    class:list={[
+      'flex w-full justify-center px-6',
+      Astro.url.pathname === '/'
+        ? 'pt-18 pb-16 min-[701px]:pt-28 min-[701px]:pb-24'
+        : 'pt-24 pb-16 sm:px-12 sm:pt-28 sm:pb-32 md:px-24',
+    ]}
   >
-    <div class="flex w-full max-w-[672px] flex-col items-center">
+    <div
+      class:list={[
+        'flex w-full flex-col items-center',
+        Astro.url.pathname === '/'
+          ? 'max-w-[660px] leading-[1.6]'
+          : 'max-w-[644px]',
+      ]}
+    >
       <Header />
       <main id="main-content" class="w-full">
         <slot />

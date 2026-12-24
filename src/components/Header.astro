@@ -6,8 +6,23 @@ const isHome = Astro.url.pathname === '/';
 const Heading = isHome ? 'h1' : 'p';
 ---
 
-<header class="mb-20 w-full sm:mb-24">
-  <Heading class="font-medium">
-    <a class="w-fit" href="/">{SITE_NAME}</a>
-  </Heading>
+<header class:list={['w-full', isHome ? 'mb-16 sm:mb-20' : 'mb-24 sm:mb-32']}>
+  <div>
+    <Heading class="font-medium text-neutral-900 dark:text-white">
+      <a class="w-fit" href="/">{SITE_NAME}</a>
+    </Heading>
+    {
+      isHome && (
+        <p class="text-neutral-600 dark:text-neutral-400">Software Engineer</p>
+      )
+    }
+  </div>
+  {
+    isHome && (
+      <p class="mt-8 text-pretty text-neutral-600 dark:text-neutral-400">
+        I'm curious about how things work and how to make them easier to use.
+        Previously at Atlassian and Qlik.
+      </p>
+    )
+  }
 </header>

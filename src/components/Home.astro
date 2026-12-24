@@ -9,37 +9,12 @@ import Section from './Section.astro';
 const posts = await getPosts();
 
 const linkClass =
-  'text-neutral-900 underline decoration-neutral-300 underline-offset-2 transition-colors hover:decoration-neutral-900 dark:text-white dark:decoration-neutral-600 dark:hover:decoration-white';
+  'text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-white dark:decoration-neutral-600 dark:hover:decoration-white';
 ---
 
-<div class="flex flex-col gap-16 sm:gap-24">
-  <Section>
-    <div class="flex flex-col gap-6">
-      <p class="text-neutral-500 dark:text-neutral-400">
-        I'm a software engineer who cares about making software easy to use,
-        both for the developers who build on it and the people who rely on it.
-        Previously, I worked at Atlassian, improving high-traffic APIs, service
-        reliability and developer workflows.
-      </p>
-      <p class="text-neutral-500 dark:text-neutral-400">
-        The best way to reach me is by <a
-          class={linkClass}
-          href={`mailto:${EMAIL}`}>email</a
-        >. You can also find me on <ExternalLink
-          class={linkClass}
-          href={LINKEDIN_URL}>LinkedIn</ExternalLink
-        >, read my <ExternalLink class={linkClass} href={RESUME_URL}
-          >resume</ExternalLink
-        >, or see what I'm building on <ExternalLink
-          class={linkClass}
-          href={GITHUB_URL}>GitHub</ExternalLink
-        >.
-      </p>
-    </div>
-  </Section>
-
+<div class="flex flex-col gap-16 sm:gap-20">
   <Section title="Projects">
-    <ul class="flex flex-col">
+    <ul class="space-y-6">
       {
         PROJECTS.map(({ name, description, href, status }) => (
           <ListItem
@@ -57,7 +32,7 @@ const linkClass =
   {
     posts.length > 0 && (
       <Section title="Writing">
-        <ul class="flex flex-col">
+        <ul class="space-y-5 sm:space-y-4">
           {posts.map(({ id, data }) => (
             <ListItem
               href={postUrl(id)}
@@ -70,4 +45,13 @@ const linkClass =
       </Section>
     )
   }
+  <Section title="Links">
+    <nav aria-label="Personal links" class="flex flex-wrap gap-x-5 gap-y-2">
+      <ExternalLink class={linkClass} href={GITHUB_URL}>GitHub</ExternalLink>
+      <ExternalLink class={linkClass} href={LINKEDIN_URL}>LinkedIn</ExternalLink
+      >
+      <ExternalLink class={linkClass} href={RESUME_URL}>Resume</ExternalLink>
+      <a class={linkClass} href={`mailto:${EMAIL}`}>Email</a>
+    </nav>
+  </Section>
 </div>

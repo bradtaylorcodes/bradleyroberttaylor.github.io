@@ -1,0 +1,316 @@
+<div
+  id="cellist"
+  aria-hidden="true"
+  class="absolute right-0 top-1/2 w-[min(37%,10rem)] -translate-y-1/2"
+>
+  <svg
+    viewBox="0 0 160 76"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <ellipse
+      data-shadow
+      cx="80"
+      cy="68"
+      rx="29"
+      ry="2.3"
+      fill="currentColor"
+      stroke="none"
+      opacity=".12"></ellipse>
+    <path d="M86 48h23m-19 0-3 19m17-19 2 19" stroke-width="1.5"></path>
+    <path data-legs></path>
+    <path data-spine></path>
+    <path data-left></path>
+    <g data-upper transform="translate(172 22)">
+      <g data-head transform="translate(0 -10)">
+        <path d="M-6 -3C-3 -10 7 -7 7 0S-5 10 -7 2Q-8 0 -6 -3Z"></path>
+        <path data-eyes d="M1 -1v1.2M5 -1v1.2"></path>
+      </g>
+      <path d="M0 0V-4"></path>
+    </g>
+    <g data-cello transform="translate(55 56) rotate(90)" stroke-width="1.5">
+      <path d="M0 0V-10M0-35V-57" stroke-width="2.8"></path>
+      <circle cy="-58" r="1.8"></circle>
+      <path d="M-3-54h6m-6 3h6"></path>
+      <path
+        fill="#cf743c"
+        d="M0-39C-6-39-10-35-8-30Q-4-26-9-23C-15-15-10-7 0-7S15-15 9-23Q4-26 8-30C10-35 6-39 0-39Z"
+      ></path>
+      <g stroke="#422319">
+        <path d="M0-43V-26" stroke-width="3"></path>
+        <path d="M-1-30v18m2 0v-18" stroke-width=".75"></path>
+        <path d="M-2-16h4L0-8Z" fill="#422319"></path>
+        <path d="M-4-25c-3 0 1 6-3 6m11-6c3 0-1 6 3 6" stroke-width="1.2"
+        ></path>
+      </g>
+      <path d="M-3-18h6" stroke="#ffe1a0"></path>
+      <g
+        data-fingers
+        style="opacity: 0"
+        transform="translate(0 -46)"
+        stroke-width="2.4"
+      >
+        <path d="M0 0h3M0 3h2"></path>
+      </g>
+    </g>
+    <g data-bow transform="translate(182 39) rotate(-52)">
+      <path d="M-4 0H41l1-2Q20-1-4-3" stroke-width="1.2"></path>
+      <path d="M-3-1H2" stroke-width="3"></path>
+    </g>
+    <path data-right></path>
+    <g data-notes stroke-width="1.5">
+      {
+        [0, 1, 2].map(() => (
+          <g opacity="0">
+            <ellipse rx="2.5" ry="1.7" fill="currentColor" stroke="none" />
+            <path d="M1.8 0v-8q4 2 3 4" />
+          </g>
+        ))
+      }
+    </g>
+  </svg>
+</div>
+
+<script>
+  const cellist = document.querySelector<HTMLDivElement>('#cellist');
+  if (cellist) setup(cellist);
+
+  function setup(cellist: HTMLDivElement) {
+    const part = (name: string) =>
+      cellist.querySelector<SVGElement>(`[data-${name}]`)!;
+    const upper = part('upper'),
+      head = part('head'),
+      eyes = part('eyes');
+    const spine = part('spine'),
+      left = part('left'),
+      right = part('right');
+    const bow = part('bow'),
+      fingers = part('fingers'),
+      notes = part('notes').children;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const { sin, cos, PI } = Math;
+    const cello = part('cello'),
+      legs = part('legs'),
+      shadow = part('shadow');
+    const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+    function ease(time: number, start: number, end: number) {
+      const p = Math.min(1, Math.max(0, (time - start) / (end - start)));
+      return p * p * (3 - 2 * p);
+    }
+    const performanceStart = 4.5;
+    const playingSeconds = 12;
+    const endTime = performanceStart + playingSeconds + 1;
+    const tempo = 1.25;
+    let gaze: number | null = null;
+    let headPose = { y: -10, tilt: 0 };
+    function drawFace() {
+      const looking = gaze !== null;
+      const direction = gaze ?? 0;
+      head.setAttribute(
+        'transform',
+        `translate(${direction} ${headPose.y - (looking ? 0.8 : 0)}) rotate(${looking ? -10 * direction : headPose.tilt})`,
+      );
+      eyes.setAttribute(
+        'transform',
+        looking ? `translate(${2.6 * direction - 3} -1.4)` : 'translate(-1 0)',
+      );
+    }
+    function draw(time: number) {
+      const walk = Math.min(1, time / 1.5);
+      const stride = walk * 4 * PI;
+      const reach = ease(time, 1.6, 2.4);
+      const lift = ease(time, 2.5, 3.75);
+      const sit = ease(time, 3.55, 4.25);
+      const ready = ease(time, 3.7, performanceStart);
+      const crouch = reach * (1 - lift);
+      const t = Math.min(playingSeconds, Math.max(0, time - performanceStart));
+      const beat = t * PI * tempo;
+      const rest = ease(time, endTime - 1, endTime);
+      const sway = sin(beat / 2) * (1 - rest);
+      const stroke = sin(beat + 0.35 * sin(2 * beat));
+      const hipX = 174 - 61 * walk - 14 * sit;
+      const hipY = 40 + 1.7 * sin(stride) ** 2 + 12 * crouch + 6 * sit;
+      const shoulder = mix(hipX - 2, 100, sit) - 12 * crouch + 2 * sway;
+      const top = hipY - 18 + 10 * crouch;
+      spine.setAttribute(
+        'd',
+        `M${hipX} ${hipY}Q${hipX - 3} ${top + 9} ${shoulder} ${top}`,
+      );
+      upper.setAttribute('transform', `translate(${shoulder} ${top})`);
+      if (ready === 1) {
+        headPose = {
+          y: -10 + 0.6 * cos(beat * 2),
+          tilt: 9 + 7 * sway - 9 * rest,
+        };
+        drawFace();
+      } else {
+        head.setAttribute(
+          'transform',
+          `translate(${-5 * crouch} ${-9.4}) rotate(${-20 * crouch + ready * 9})`,
+        );
+        eyes.setAttribute('transform', `translate(${mix(-6, -1, lift)} 0)`);
+      }
+      eyes.style.opacity = t % 4.3 > 4.13 ? '0' : '1';
+
+      // Alternate planted feet and swing the free knee forward.
+      legs.setAttribute(
+        'd',
+        [-1, 1]
+          .map((side) => {
+            const step = side * sin(stride);
+            const bend =
+              Math.max(0, -side * cos(stride)) * (1 - ease(walk, 0.8, 1));
+            const spread = ease(walk, 0.75, 1);
+            const foot = mix(
+              hipX + 8 * step + side * 8 * spread,
+              side < 0 ? 92 : 127,
+              sit,
+            );
+            const knee = mix(
+              hipX + 4 * step - 6 * bend + side * 9 * spread - 6 * crouch,
+              side < 0 ? 94 : 124,
+              sit,
+            );
+            return `M${hipX} ${hipY}L${knee} ${mix(hipY + 13 - 4 * bend - 8 * crouch, side < 0 ? 50 : 49, sit)}L${foot} ${66 - 6 * bend}h${mix(-5, side * 5, lift)}`;
+          })
+          .join(' '),
+      );
+
+      // Raise the neck first, keeping the hand on the fingerboard throughout.
+      const angle = mix(90, 10, lift);
+      const rad = (angle * PI) / 180;
+      const baseX = mix(101, 109 + 46 * sin(PI / 18), lift) - 46 * sin(rad);
+      const baseY = 56 + 12 * lift - 5 * sin(PI * lift);
+      cello.setAttribute(
+        'transform',
+        `translate(${baseX} ${baseY}) rotate(${angle})`,
+      );
+      shadow.setAttribute('cx', String(mix(80, 109, lift)));
+      const stops = [-46, -43, -45, -41, -44, -47, -42, -45];
+      const stop =
+        stops[Math.floor(t * tempo * 2) % stops.length] + 0.35 * sin(31 * t);
+      fingers.setAttribute('transform', `translate(0 ${stop})`);
+      fingers.style.opacity = String(reach);
+      const handX = mix(
+        shoulder + 9 * sin(stride),
+        baseX + 2 * cos(rad) - (stop + 1) * sin(rad),
+        reach,
+      );
+      const handY = mix(
+        top + 20,
+        baseY + 2 * sin(rad) + (stop + 1) * cos(rad),
+        reach,
+      );
+      left.setAttribute(
+        'd',
+        `M${shoulder} ${top + 2}L${mix(shoulder + 4 * sin(stride) + 6 * reach, 125, lift)} ${mix(top + 12, 35 + (stop + 45) * 0.6, lift)}L${handX} ${handY}`,
+      );
+
+      // Carry the bow in the free hand, then bring it across the strings.
+      const grip = -22 + 10 * stroke;
+      const bowX = mix(
+        shoulder + 10 - 7 * sin(stride) + 10 * crouch,
+        baseX + grip * cos(rad) + 22 * sin(rad) - 6 * rest,
+        ready,
+      );
+      const bowY = mix(
+        top + 17 - 10 * crouch,
+        baseY + grip * sin(rad) - 22 * cos(rad) + 7 * rest,
+        ready,
+      );
+      bow.setAttribute(
+        'transform',
+        `translate(${bowX} ${bowY}) rotate(${mix(-52, 10, ready) + 14 * rest})`,
+      );
+      right.setAttribute(
+        'd',
+        `M${shoulder} ${top + 3}L${mix(shoulder + 9 - 4 * sin(stride), 84 + 6 * stroke, ready)} ${mix(top + 10, 35 + 4 * stroke + 8 * rest, ready)}L${bowX} ${bowY}`,
+      );
+      Array.from(notes).forEach((note, i) => {
+        const p = ((t * tempo) / 6 + i / 3) % 1;
+        note.setAttribute(
+          'transform',
+          `translate(${78 - 56 * p} ${51 - 36 * p + 3 * sin(beat / 2 + i)}) rotate(${-15 + 25 * sin(5 * p + i)})`,
+        );
+        note.setAttribute(
+          'opacity',
+          String(ease(t, 0, 0.6) * (1 - rest) * 0.7 * sin(PI * p)),
+        );
+      });
+    }
+
+    let lastFrame = -1,
+      elapsed = 0,
+      previous = 0,
+      request = 0,
+      visible = false;
+    const finished = () => elapsed >= endTime * 1000;
+    const seated = () => elapsed >= performanceStart * 1000;
+    function tick(now: number) {
+      if (previous) elapsed += now - previous;
+      previous = now;
+      if (finished()) {
+        draw(endTime);
+        return;
+      }
+      const frame = Math.floor(elapsed * 0.012);
+      if (frame !== lastFrame) {
+        draw(frame / 12);
+        lastFrame = frame;
+      }
+      request = requestAnimationFrame(tick);
+    }
+    function update() {
+      cancelAnimationFrame(request);
+      previous = 0;
+      if (reduced.matches || finished()) {
+        draw(endTime);
+        return;
+      }
+      if (visible) request = requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(cellist);
+    reduced.addEventListener('change', () => {
+      if (!reduced.matches) draw(Math.min(endTime, elapsed / 1000));
+      update();
+    });
+    update();
+    // React to the pointer even after the animation clock has stopped.
+    function look(direction: number | null) {
+      if (reduced.matches || gaze === direction) return;
+      gaze = direction;
+      if (seated()) drawFace();
+    }
+    function follow(event: PointerEvent) {
+      if (event.pointerType === 'touch' || reduced.matches) return;
+      const rect = cellist.getBoundingClientRect();
+      look(
+        Math.max(
+          -1,
+          Math.min(1, ((event.clientX - rect.left) / rect.width - 0.625) * 4),
+        ),
+      );
+    }
+    cellist.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch' || reduced.matches) return;
+      follow(event);
+      eyes.animate(
+        [
+          { opacity: 1 },
+          { opacity: 0, offset: 0.3 },
+          { opacity: 0, offset: 0.7 },
+          { opacity: 1 },
+        ],
+        180,
+      );
+    });
+    cellist.addEventListener('pointermove', follow);
+    cellist.addEventListener('pointerleave', () => look(null));
+  }
+</script>

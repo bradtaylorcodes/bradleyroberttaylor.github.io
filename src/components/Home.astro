@@ -12,9 +12,16 @@ const linkClass =
   'text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-white dark:decoration-neutral-600 dark:hover:decoration-white';
 ---
 
-<div class="flex flex-col gap-16 sm:gap-20">
+<div class="flex flex-col gap-24 sm:gap-32">
+  <Section title="About">
+    <p class="text-pretty text-secondary dark:text-neutral-400">
+      I'm curious about how things work and how to make them easier to use.
+      Previously at Atlassian and Qlik.
+    </p>
+  </Section>
+
   <Section title="Projects">
-    <ul class="space-y-6">
+    <ul class="space-y-6 sm:space-y-7">
       {
         PROJECTS.map(({ name, description, href, status }) => (
           <ListItem

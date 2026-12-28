@@ -9,7 +9,7 @@ import Section from './Section.astro';
 const posts = await getPosts();
 
 const linkClass =
-  'text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-white dark:decoration-neutral-600 dark:hover:decoration-white';
+  'text-neutral-900 dark:text-white motion-safe:transition-colors motion-safe:duration-180 motion-safe:ease-out';
 ---
 
 <div class="flex flex-col gap-24 sm:gap-32">
@@ -53,7 +53,10 @@ const linkClass =
     )
   }
   <Section title="Links">
-    <nav aria-label="Personal links" class="flex flex-wrap gap-x-5 gap-y-2">
+    <nav
+      aria-label="Personal links"
+      class="flex flex-wrap gap-x-5 gap-y-2 [&:has(a:is(:hover,:focus-visible))>a:not(:hover,:focus-visible)]:text-secondary dark:[&:has(a:is(:hover,:focus-visible))>a:not(:hover,:focus-visible)]:text-neutral-400"
+    >
       <ExternalLink class={linkClass} href={GITHUB_URL}>GitHub</ExternalLink>
       <ExternalLink class={linkClass} href={LINKEDIN_URL}>LinkedIn</ExternalLink
       >

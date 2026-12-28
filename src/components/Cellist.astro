@@ -1,66 +1,71 @@
 <div
   id="cellist"
   aria-hidden="true"
-  class="absolute right-0 top-1/2 w-[min(37%,10rem)] -translate-y-1/2"
+  class="[--paper:white] dark:[--paper:#0a0a0a] pointer-events-none absolute inset-0 [clip-path:inset(-120px_0_-50px)]"
 >
   <svg
+    class="absolute right-0 w-[min(37%,10rem)] overflow-visible invisible"
     viewBox="0 0 160 76"
     fill="none"
     stroke="currentColor"
-    stroke-width="2.1"
+    stroke-width="1"
     stroke-linecap="round"
     stroke-linejoin="round"
   >
-    <ellipse
-      data-shadow
-      cx="80"
-      cy="68"
-      rx="29"
-      ry="2.3"
-      fill="currentColor"
-      stroke="none"
-      opacity=".12"></ellipse>
-    <path d="M86 48h23m-19 0-3 19m17-19 2 19" stroke-width="1.5"></path>
-    <path data-legs></path>
-    <path data-spine></path>
-    <path data-left></path>
-    <g data-upper transform="translate(172 22)">
-      <g data-head transform="translate(0 -10)">
-        <path d="M-6 -3C-3 -10 7 -7 7 0S-5 10 -7 2Q-8 0 -6 -3Z"></path>
-        <path data-eyes d="M1 -1v1.2M5 -1v1.2"></path>
+    <path d="M86 48h23m-19 0-3 19m17-19 2 19"></path>
+    <g fill="var(--paper)" stroke-width=".9">
+      <path data-left></path>
+      <path data-left-sleeve d="M-3 5Q0 6 3.4 5.6C3 1 3-2 0-2.2Q-3-2-3 5Z"
+      ></path>
+      <g data-legs><path></path><path></path></g>
+      <g data-shoes><path></path><path></path></g>
+      <path
+        data-shirt
+        d="M-7.8 18.1C-6 13-8.6 7-7.1 2Q-6-.6-2-1L2-.8C7-.1 7.4 3.2 7.1 8Q6.5 13 8 16L7.3 16.4L8 18.8C2 20.4-3.2 18.7-7.8 18.1Z"
+      ></path>
+      <g data-upper transform="translate(172 22)">
+        <path d="M-2.4-6L-2.7-.7Q-.7 2.4 2.1.2L1.8-5"></path>
+        <g data-head transform="translate(0 -10)">
+          <path
+            d="M-6.2-1C-6.4-6.3-2.6-8 1.3-7.5C5.8-7 6.6-4.4 6.3-.5C6.2 3.8 4.7 7.1 1.8 7.4Q-3.5 7.2-5 2.8C-7.7 2-8-1.2-6.2-1Z"
+          ></path>
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M-6.5-.6C-7.4-6-3-8.7 1.7-7.9Q6.9-7.3 6.6-2.6C4.7-4.7.5-3.4-2-4.1Q-4-3.7-4.5 1Q-5.4-.8-6.5-.6ZM-5.1 1.6Q-2.8 4.7.1 4.6Q4.6 5.4 6.2 1.4C5.8 5.6 3.7 8.1 1 7.7Q-4.5 6.8-5.1 1.6Z"
+          ></path>
+          <path data-eyes d="M1-.5l.1 1.3M4.8-.6v1.1" stroke-width="1.35"
+          ></path>
+        </g>
       </g>
-      <path d="M0 0V-4"></path>
     </g>
-    <g data-cello transform="translate(55 56) rotate(90)" stroke-width="1.5">
-      <path d="M0 0V-10M0-35V-57" stroke-width="2.8"></path>
-      <circle cy="-58" r="1.8"></circle>
+    <g data-cello transform="translate(149 68) rotate(-55)">
+      <path d="M0 0V-10M0-35V-57" stroke-width="2"></path>
+      <circle cy="-58" r="1.6"></circle>
       <path d="M-3-54h6m-6 3h6"></path>
       <path
-        fill="#cf743c"
+        fill="var(--paper)"
         d="M0-39C-6-39-10-35-8-30Q-4-26-9-23C-15-15-10-7 0-7S15-15 9-23Q4-26 8-30C10-35 6-39 0-39Z"
       ></path>
-      <g stroke="#422319">
-        <path d="M0-43V-26" stroke-width="3"></path>
-        <path d="M-1-30v18m2 0v-18" stroke-width=".75"></path>
-        <path d="M-2-16h4L0-8Z" fill="#422319"></path>
-        <path d="M-4-25c-3 0 1 6-3 6m11-6c3 0-1 6 3 6" stroke-width="1.2"
-        ></path>
-      </g>
-      <path d="M-3-18h6" stroke="#ffe1a0"></path>
-      <g
+      <path d="M0-40V-12M-4-25c-3 0 1 6-3 6m11-6c3 0-1 6 3 6"></path>
+      <path d="M-1.5-15h3L0-8Z" fill="currentColor"></path>
+      <circle
         data-fingers
-        style="opacity: 0"
-        transform="translate(0 -46)"
-        stroke-width="2.4"
-      >
-        <path d="M0 0h3M0 3h2"></path>
-      </g>
+        style="opacity:0"
+        cx="2"
+        cy="1"
+        r="2.3"
+        fill="var(--paper)"></circle>
     </g>
-    <g data-bow transform="translate(182 39) rotate(-52)">
-      <path d="M-4 0H41l1-2Q20-1-4-3" stroke-width="1.2"></path>
-      <path d="M-3-1H2" stroke-width="3"></path>
+    <g data-bow transform="translate(167 42) rotate(18)">
+      <path d="M-4 0H41l1-1.6Q20-1-4-2"></path>
     </g>
-    <path data-right></path>
+    <g fill="var(--paper)" stroke-width=".9">
+      <path data-right></path>
+      <path
+        data-sleeve
+        d="M2.2-2.1C-2.8-3.8-3.1.7-3.6 5.1Q-.7 6.4 3.1 5.9L2.8 1.5"></path>
+    </g>
     <g data-notes stroke-width="1.5">
       {
         [0, 1, 2].map(() => (
@@ -84,7 +89,10 @@
     const upper = part('upper'),
       head = part('head'),
       eyes = part('eyes');
-    const spine = part('spine'),
+    const shirt = part('shirt'),
+      shoes = part('shoes').children,
+      sleeve = part('sleeve'),
+      leftSleeve = part('left-sleeve'),
       left = part('left'),
       right = part('right');
     const bow = part('bow'),
@@ -93,109 +101,441 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const { sin, cos, PI } = Math;
     const cello = part('cello'),
-      legs = part('legs'),
-      shadow = part('shadow');
+      legs = part('legs').children;
     const mix = (a: number, b: number, p: number) => a + (b - a) * p;
     function ease(time: number, start: number, end: number) {
       const p = Math.min(1, Math.max(0, (time - start) / (end - start)));
       return p * p * (3 - 2 * p);
     }
-    const performanceStart = 4.5;
+    const svg = cellist.querySelector('svg')!;
+    const header = cellist.parentElement!;
+    const name = header.querySelector('h1 a')!;
+    const title = header.querySelector('p span')!;
     const playingSeconds = 12;
-    const endTime = performanceStart + playingSeconds + 1;
     const tempo = 1.25;
-    let gaze: number | null = null;
-    let headPose = { y: -10, tilt: 0 };
-    function drawFace() {
-      const looking = gaze !== null;
-      const direction = gaze ?? 0;
+    const walkSpeed = 46;
+    const prepare = 0.42;
+    const recover = 0.36;
+    const rise = 10;
+    function planJump(
+      start: number,
+      from: number,
+      to: number,
+      height: number,
+      drop: number,
+      rise: number,
+    ) {
+      const flight = (Math.sqrt(rise) + Math.sqrt(rise + drop)) / 14;
+      const landing = start + flight;
+      return {
+        start,
+        from,
+        to,
+        height,
+        drop,
+        rise,
+        flight,
+        landing,
+        resume: landing + recover,
+      };
+    }
+    let firstJump: ReturnType<typeof planJump>,
+      secondJump: ReturnType<typeof planJump>;
+    let arrival = 0,
+      performanceStart = 0,
+      endTime = 0;
+
+    // Measure both text lines in the SVG's coordinates. The stage stays at the right edge.
+    function measure() {
+      const box = cellist.getBoundingClientRect();
+      const stage = svg.getBoundingClientRect();
+      const scale = stage.width / 160;
+      if (!scale) return false;
+      const first = name.getBoundingClientRect();
+      const second = title.getBoundingClientRect();
+      // Land beside the title, with the shoes and cello endpin on its baseline.
+      const ground = second.top + second.height * 0.8;
+      svg.style.top = `${ground - box.top - 68 * scale}px`;
+      const startX = (box.left - stage.left) / scale - 34;
+      const takeoffX = (first.right - stage.left) / scale - 12;
+      // Use the exposed end of “Engineer” as a small intermediate ledge.
+      const ledgeX =
+        (mix(first.right, second.right, 0.55) - stage.left) / scale;
+      const landingX = (second.right - stage.left) / scale + 26;
+      const nameHeight = (ground - first.top - first.height * 0.18) / scale;
+      const titleHeight = (ground - second.top - second.height * 0.18) / scale;
+      firstJump = planJump(
+        (takeoffX - startX) / walkSpeed + prepare,
+        takeoffX,
+        ledgeX,
+        nameHeight,
+        nameHeight - titleHeight,
+        rise,
+      );
+      secondJump = planJump(
+        firstJump.resume + 0.18 + prepare,
+        ledgeX,
+        landingX,
+        titleHeight,
+        titleHeight,
+        6,
+      );
+      arrival = secondJump.resume + (86 - landingX) / walkSpeed;
+      performanceStart = arrival + 3;
+      endTime = performanceStart + playingSeconds + 1;
+      return true;
+    }
+    let pointer: { x: number; y: number } | null = null;
+    const random = (min: number, max: number) => mix(min, max, Math.random());
+    let nextBlink = random(3, 7);
+    let nextGlance = random(6, 12);
+    let glanceStart = -10,
+      glanceX = 0,
+      glanceY = 0;
+    let lastPointer = -10,
+      targetX = 0,
+      targetY = 0;
+    let releaseAttention = 0;
+    let attention = 0,
+      eyeX = 0,
+      eyeY = 0,
+      headX = 0,
+      headY = 0;
+
+    function drawFace(y: number, tilt: number, idle: number, dt: number) {
+      if (idle === 0) {
+        head.setAttribute('transform', `translate(0 ${y}) rotate(${tilt})`);
+        eyes.setAttribute('transform', 'translate(-1 0)');
+        return;
+      }
+      if (idle >= nextGlance) {
+        glanceStart = idle;
+        const celloLook = Math.random() < 0.5;
+        glanceX = celloLook ? 0.65 : -0.9;
+        glanceY = celloLook ? 0.9 : random(-0.6, 0.5);
+        nextGlance = idle + random(6, 12);
+      }
+      const glance =
+        idle - lastPointer > 2 ? pulse(idle - glanceStart, 0, 0.25, 1.8) : 0;
+      // Eyes lead the head. A new pointer movement interrupts an idle glance.
+      // Ease from the pose at pointer exit. Re-entry resumes tracking immediately.
+      const release = pointer ? 1 : 1 - ease(idle - lastPointer, 0.06, 0.9);
+      const eyesFollow = 1 - Math.exp(-dt * 24);
+      const headFollows = 1 - Math.exp(-dt * 7);
+      eyeX = mix(eyeX, mix(targetX * release, glanceX, glance), eyesFollow);
+      eyeY = mix(eyeY, mix(targetY * release, glanceY, glance), eyesFollow);
+      headX = mix(headX, eyeX, headFollows);
+      headY = mix(headY, eyeY, headFollows);
+      attention = mix(
+        attention,
+        pointer ? 1 : releaseAttention * release + glance,
+        eyesFollow,
+      );
       head.setAttribute(
         'transform',
-        `translate(${direction} ${headPose.y - (looking ? 0.8 : 0)}) rotate(${looking ? -10 * direction : headPose.tilt})`,
+        `translate(${headX} ${y + headY}) rotate(${tilt + 15 * headX * headY + 3 * headX})`,
       );
       eyes.setAttribute(
         'transform',
-        looking ? `translate(${2.6 * direction - 3} -1.4)` : 'translate(-1 0)',
+        `translate(${2.6 * eyeX - 1 - 2 * attention} ${2 * eyeY})`,
       );
     }
-    function draw(time: number) {
-      const walk = Math.min(1, time / 1.5);
-      const stride = walk * 4 * PI;
-      const reach = ease(time, 1.6, 2.4);
-      const lift = ease(time, 2.5, 3.75);
-      const sit = ease(time, 3.55, 4.25);
-      const ready = ease(time, 3.7, performanceStart);
+
+    // Leave a quiet interval between gestures and avoid consecutive repeats.
+    const gestures = ['tap', 'shift', 'grip'] as const;
+    let gesture: (typeof gestures)[number] = 'tap';
+    let gestureStart = -10,
+      nextGesture = random(2, 4);
+    function idlePose(idle: number) {
+      if (idle >= nextGesture) {
+        gestureStart = idle;
+        const choices = gestures.filter((g) => g !== gesture);
+        gesture = choices[Math.floor(Math.random() * choices.length)];
+        nextGesture = idle + random(5, 10);
+      }
+      const age = idle - gestureStart;
+      return {
+        breath: 0.75 * sin(idle * 1.55 + 0.2 * sin(idle * 0.7)),
+        shift: gesture === 'shift' ? pulse(age, 0, 0.8, 2.8) : 0,
+        grip: gesture === 'grip' ? pulse(age, 0, 0.45, 1.2) : 0,
+        tap:
+          gesture === 'tap' && age >= 0 && age < 1.2
+            ? sin((age * PI) / 0.6) ** 2
+            : 0,
+      };
+    }
+    // Trace both edges of the cloth or arm around the moving joint.
+    function limb(
+      x: number,
+      y: number,
+      jointX: number,
+      jointY: number,
+      endX: number,
+      endY: number,
+      kind: 'arm' | 'leg',
+    ) {
+      const leg = kind === 'leg';
+      const root = leg ? 3.8 : 2.2;
+      const bend = leg ? 3.1 : 1.8;
+      const tip = leg ? 2.5 : 1.35;
+      const upper = Math.atan2(jointX - x, jointY - y);
+      const lower = Math.atan2(endX - jointX, endY - jointY);
+      // Offset perpendicular to each segment, even when the elbow turns.
+      function point(px: number, py: number, angle: number, width: number) {
+        return `${px + cos(angle) * width} ${py - sin(angle) * width}`;
+      }
+      const start = (w: number) => point(x, y, upper, w);
+      const before = (w: number) =>
+        point(mix(x, jointX, 0.68), mix(y, jointY, 0.68), upper, w);
+      const after = (w: number) =>
+        point(mix(jointX, endX, 0.3), mix(jointY, endY, 0.3), lower, w);
+      const end = (w: number) => point(endX, endY, lower, w);
+      // Keep the inside contour from doubling back at a tightly bent elbow.
+      const turn = Math.atan2(sin(lower - upper), cos(lower - upper));
+      function corner(width: number) {
+        if (turn * width > 0) {
+          return `Q${point(jointX, jointY, upper + turn / 2, width / Math.max(0.65, cos(turn / 2)))}`;
+        }
+        const first = width > 0 ? upper : lower;
+        const last = width > 0 ? lower : upper;
+        return `C${point(jointX, jointY, first, width)} ${point(jointX, jointY, last, width)}`;
+      }
+      const cap = leg
+        ? `L${end(-tip)}`
+        : `C${point(endX + 3 * sin(lower), endY + 3 * cos(lower), lower, 2.3)} ${point(endX + 2.7 * sin(lower), endY + 2.7 * cos(lower), lower, -2.8)} ${end(-tip)}`;
+      return `M${start(-root)}Q${x - sin(upper) * root * 1.6} ${y - cos(upper) * root * 1.6} ${start(root)}
+        Q${start(root + 0.6)} ${before(bend)}
+        ${corner(bend)} ${after(bend + 0.2)}
+        Q${after(bend + 0.4)} ${end(tip)} ${cap}
+        Q${after(-bend - 0.45)} ${after(-bend)}
+        ${corner(-bend)} ${before(-bend)}
+        Q${start(-root - 0.4)} ${start(-root)}Z`;
+    }
+    function fitSleeve(
+      sleeve: SVGElement,
+      x: number,
+      y: number,
+      elbowX: number,
+      elbowY: number,
+    ) {
+      const angle = (Math.atan2(x - elbowX, elbowY - y) * 180) / PI;
+      sleeve.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
+    }
+    // The torso, head and bow reach the bottom of a landing in succession.
+    function pulse(time: number, start: number, peak: number, end: number) {
+      return ease(time, start, peak) * (1 - ease(time, peak, end));
+    }
+    function draw(time: number, dt = 0) {
+      const idle = Math.max(0, time - endTime);
+      const pose = idlePose(idle);
+      const {
+        start: jumpStart,
+        flight,
+        landing,
+        resume,
+        from,
+        to,
+        height,
+        drop,
+        rise,
+      } = time < firstJump.resume ? firstJump : secondJump;
+      const launch = firstJump.start - prepare;
+      const jump = Math.max(0, Math.min(1, (time - jumpStart) / flight));
+      const air = 4 * jump * (1 - jump);
+
+      const push = pulse(
+        time,
+        jumpStart - prepare,
+        jumpStart - 0.14,
+        jumpStart,
+      );
+      const absorb = pulse(time, landing, landing + 0.11, resume);
+      const nod = pulse(time, landing + 0.05, landing + 0.17, resume);
+      const compression = push + absorb;
+      const lookDown = pulse(
+        time,
+        jumpStart - prepare - 0.22,
+        jumpStart - 0.15,
+        jumpStart + 0.18,
+      );
+      const settle = ease(time, arrival - 0.32, arrival);
+      const walking =
+        (1 -
+          ease(time, launch - 0.22, launch) +
+          ease(time, secondJump.resume, secondJump.resume + 0.22)) *
+        (1 - settle);
+      const x =
+        mix(from, to, jump) +
+        4 * air +
+        walkSpeed *
+          (Math.min(0, time - launch) +
+            Math.max(0, Math.min(time, arrival) - secondJump.resume));
+      const ground =
+        -height +
+        drop * jump -
+        Math.sqrt(rise) * 28 * flight * jump * (1 - jump);
+      const stepLength = 21;
+      const stride = ((x - 86) * PI) / stepLength;
+      const swingStep = sin(stride - 0.18) * walking;
+      const transfer = sin(2 * stride) * walking;
+      const pickup = time - arrival;
+      const sitLean = pulse(pickup, 1.85, 2.48, 2.96);
+      const seatDip = pulse(pickup, 2.47, 2.72, 2.98);
+      const reach = ease(time, arrival + 0.1, arrival + 0.9);
+      const lift = ease(time, arrival + 1, arrival + 2.25);
+      const sit = ease(time, arrival + 2.05, arrival + 2.75);
+      const ready = ease(time, arrival + 2.2, performanceStart);
       const crouch = reach * (1 - lift);
       const t = Math.min(playingSeconds, Math.max(0, time - performanceStart));
       const beat = t * PI * tempo;
       const rest = ease(time, endTime - 1, endTime);
       const sway = sin(beat / 2) * (1 - rest);
       const stroke = sin(beat + 0.35 * sin(2 * beat));
-      const hipX = 174 - 61 * walk - 14 * sit;
-      const hipY = 40 + 1.7 * sin(stride) ** 2 + 12 * crouch + 6 * sit;
-      const shoulder = mix(hipX - 2, 100, sit) - 12 * crouch + 2 * sway;
-      const top = hipY - 18 + 10 * crouch;
-      spine.setAttribute(
-        'd',
-        `M${hipX} ${hipY}Q${hipX - 3} ${top + 9} ${shoulder} ${top}`,
+      // Keep the feet under the load while the hips lead the lift.
+      const hipX = mix(x, 99, lift) - 2.2 * push + 1.2 * absorb - 1.5 * sitLean;
+      const hipY =
+        40 +
+        ground +
+        1.65 * sin(stride) ** 2 * walking +
+        1.4 * seatDip +
+        6 * compression +
+        7 * crouch +
+        6 * sit;
+      const shoulder =
+        mix(hipX + 2, 100, sit) +
+        3 * sitLean +
+        0.65 * transfer +
+        10 * crouch +
+        2 * sway -
+        2.4 * pose.shift +
+        4 * compression +
+        2 * air;
+      const top =
+        hipY -
+        18 +
+        5 * crouch +
+        1.4 * compression -
+        0.45 * transfer -
+        pose.breath +
+        pose.shift;
+      // Keep the shirt fitted between the shoulders and hips as he bends.
+      const dx = hipX - shoulder;
+      const dy = hipY - top;
+      const lean = Math.atan2(-dx, dy);
+      shirt.setAttribute(
+        'transform',
+        `translate(${shoulder} ${top}) rotate(${(lean * 180) / PI}) scale(1 ${Math.hypot(dx, dy) / 18})`,
       );
       upper.setAttribute('transform', `translate(${shoulder} ${top})`);
       if (ready === 1) {
-        headPose = {
-          y: -10 + 0.6 * cos(beat * 2),
-          tilt: 9 + 7 * sway - 9 * rest,
-        };
-        drawFace();
+        const tilt =
+          (9 + 7 * sin(beat / 2 - 0.22) * ease(t, 0, 0.25)) * (1 - rest);
+        drawFace(
+          -10 + 0.6 * cos(beat * 2) + 0.3 * pose.breath,
+          tilt - 5 * pose.shift,
+          idle,
+          dt,
+        );
       } else {
+        const glance = pulse(pickup, -0.28, 0.47, 1.65);
+        const tilt =
+          14 * crouch +
+          9 * ready +
+          12 * lookDown +
+          9 * nod +
+          5 * air +
+          7 * glance +
+          5 * seatDip -
+          2 * transfer;
+        const headY = -9.4 + 0.85 * (nod - absorb) - 0.4 * transfer;
         head.setAttribute(
           'transform',
-          `translate(${-5 * crouch} ${-9.4}) rotate(${-20 * crouch + ready * 9})`,
+          `translate(${4 * crouch + nod} ${headY}) rotate(${tilt})`,
         );
-        eyes.setAttribute('transform', `translate(${mix(-6, -1, lift)} 0)`);
+        eyes.setAttribute(
+          'transform',
+          `translate(${mix(-0.5, -1, lift)} ${lookDown + glance})`,
+        );
       }
-      eyes.style.opacity = t % 4.3 > 4.13 ? '0' : '1';
+      if (idle > nextBlink + 0.15) nextBlink = idle + random(3, 7);
+      const blinking = idle > 0 ? idle >= nextBlink : t % 4.3 > 4.13;
+      eyes.style.opacity = blinking ? '0' : '1';
 
       // Alternate planted feet and swing the free knee forward.
-      legs.setAttribute(
-        'd',
-        [-1, 1]
-          .map((side) => {
-            const step = side * sin(stride);
-            const bend =
-              Math.max(0, -side * cos(stride)) * (1 - ease(walk, 0.8, 1));
-            const spread = ease(walk, 0.75, 1);
-            const foot = mix(
-              hipX + 8 * step + side * 8 * spread,
-              side < 0 ? 92 : 127,
-              sit,
-            );
-            const knee = mix(
-              hipX + 4 * step - 6 * bend + side * 9 * spread - 6 * crouch,
-              side < 0 ? 94 : 124,
-              sit,
-            );
-            return `M${hipX} ${hipY}L${knee} ${mix(hipY + 13 - 4 * bend - 8 * crouch, side < 0 ? 50 : 49, sit)}L${foot} ${66 - 6 * bend}h${mix(-5, side * 5, lift)}`;
-          })
-          .join(' '),
-      );
+      [-1, 1].forEach((side, index) => {
+        // Move the foot two steps during swing. During stance its offset
+        // cancels the body's travel, so the shoe stays on the same spot.
+        const phase = (stride / PI + side * 0.5) % 2;
+        const cycle = phase < 0 ? phase + 2 : phase;
+        const step = stepLength * (2 * ease(cycle, 0, 1) - cycle - 0.5);
+        const swingLift = sin(PI * Math.min(1, cycle)) ** 2 * walking;
+        const spread = settle + 0.45 * (1 - walking - settle);
+        // Step around the cello one foot at a time before sitting.
+        const place =
+          side > 0 ? ease(pickup, 1.83, 2.63) : ease(pickup, 1.17, 1.83);
+        const bend =
+          swingLift + (side < 0 ? 1.5 : 0.6) * air + 0.7 * sin(PI * place);
+        const foot = mix(
+          x + step * walking + side * (6 * air + 8 * spread),
+          side < 0 ? 92 : 127,
+          place,
+        );
+        const knee = mix(
+          hipX +
+            0.45 * (foot - hipX) +
+            6 * bend +
+            side * 4 * spread +
+            6 * crouch +
+            7 * compression,
+          side < 0 ? 94 : 124,
+          sit,
+        );
+        const ankle = 65 + ground - 6 * bend;
+        const kneeY = mix(
+          hipY + 13 - 3 * compression - 4 * bend - 8 * crouch,
+          side < 0 ? 50 : 49,
+          sit,
+        );
+        const leg = limb(
+          hipX + side * 3,
+          hipY,
+          knee,
+          kneeY,
+          foot,
+          ankle - 1,
+          'leg',
+        );
+        legs[index].setAttribute('d', leg);
+        if (side < 0)
+          shoes[index].setAttribute(
+            'transform',
+            `rotate(${pose.tap * 13} ${foot + 2} ${ankle + 3})`,
+          );
+        const direction = mix(1, side, place);
+        const leftToe = 3 + 4 * Math.max(0, -direction);
+        const rightToe = 3 + 4 * Math.max(0, direction);
+        shoes[index].setAttribute(
+          'd',
+          `M${foot - 2.6} ${ankle - 1}C${foot - 3} ${ankle + 0.5} ${foot - leftToe - 1} ${ankle} ${foot - leftToe} ${ankle + 2.8}Q${foot} ${ankle + 3.4} ${foot + rightToe} ${ankle + 2.7}C${foot + rightToe + 0.8} ${ankle} ${foot + 3} ${ankle + 1} ${foot + 2.6} ${ankle - 0.8}Z`,
+        );
+      });
 
       // Raise the neck first, keeping the hand on the fingerboard throughout.
-      const angle = mix(90, 10, lift);
+      const angle = mix(-55, 10, lift) + 2 * pulse(pickup, 1.95, 2.28, 2.75);
       const rad = (angle * PI) / 180;
-      const baseX = mix(101, 109 + 46 * sin(PI / 18), lift) - 46 * sin(rad);
-      const baseY = 56 + 12 * lift - 5 * sin(PI * lift);
+      const baseX = mix(149, 109, lift);
+      const baseY = 68 - 3 * sin(PI * lift);
       cello.setAttribute(
         'transform',
         `translate(${baseX} ${baseY}) rotate(${angle})`,
       );
-      shadow.setAttribute('cx', String(mix(80, 109, lift)));
       const stops = [-46, -43, -45, -41, -44, -47, -42, -45];
       const stop =
         stops[Math.floor(t * tempo * 2) % stops.length] + 0.35 * sin(31 * t);
       fingers.setAttribute('transform', `translate(0 ${stop})`);
       fingers.style.opacity = String(reach);
       const handX = mix(
-        shoulder + 9 * sin(stride),
+        shoulder + 5 - 8 * swingStep,
         baseX + 2 * cos(rad) - (stop + 1) * sin(rad),
         reach,
       );
@@ -204,31 +544,63 @@
         baseY + 2 * sin(rad) + (stop + 1) * cos(rad),
         reach,
       );
-      left.setAttribute(
-        'd',
-        `M${shoulder} ${top + 2}L${mix(shoulder + 4 * sin(stride) + 6 * reach, 125, lift)} ${mix(top + 12, 35 + (stop + 45) * 0.6, lift)}L${handX} ${handY}`,
+      const farElbowX = mix(
+        shoulder + 2 - 4 * swingStep + 4 * reach,
+        125,
+        lift,
       );
+      const farElbowY = mix(top + 12, 35 + (stop + 45) * 0.6, lift);
+      const farX = shoulder + 5.8 * cos(lean) - 2 * sin(lean);
+      const farY = top + 7 * sin(lean) + 2 * cos(lean);
+      const farArm = limb(
+        farX,
+        farY,
+        farElbowX,
+        farElbowY,
+        handX,
+        handY,
+        'arm',
+      );
+      left.setAttribute('d', farArm);
+      fitSleeve(leftSleeve, farX, farY, farElbowX, farElbowY);
 
       // Carry the bow in the free hand, then bring it across the strings.
-      const grip = -22 + 10 * stroke;
+      // Swing from the shoulder, keeping a slight bend at the elbow.
+      const swing = 0.33 * swingStep + 0.6 * air - 0.36 * push - 0.2 * nod;
+      const wrist = -0.12 * cos(stride) * walking + 0.18 * (air - nod);
+      // Rotate the outer shoulder with the shirt, including during the pickup.
+      const armX = shoulder - 5.8 * cos(lean) - 2 * sin(lean);
+      const armY = top - 7 * sin(lean) + 2 * cos(lean);
+      // Facing right, the forearm rotates forward relative to the upper arm.
+      const upperAngle = swing + mix(-0.32, 1.22, crouch);
+      const forearm = upperAngle + mix(0.7, -0.3, crouch) + wrist;
+      const elbowX = armX + 9 * sin(upperAngle);
+      const elbowY = armY + 9 * cos(upperAngle);
+      const grip = -22 + 10 * stroke + 2 * pose.grip;
       const bowX = mix(
-        shoulder + 10 - 7 * sin(stride) + 10 * crouch,
+        elbowX + 9 * sin(forearm),
         baseX + grip * cos(rad) + 22 * sin(rad) - 6 * rest,
         ready,
       );
       const bowY = mix(
-        top + 17 - 10 * crouch,
-        baseY + grip * sin(rad) - 22 * cos(rad) + 7 * rest,
+        elbowY + 9 * cos(forearm),
+        baseY +
+          grip * sin(rad) -
+          22 * cos(rad) +
+          7 * rest -
+          2 * pose.grip -
+          0.4 * pose.breath,
         ready,
       );
       bow.setAttribute(
         'transform',
-        `translate(${bowX} ${bowY}) rotate(${mix(-52, 10, ready) + 14 * rest})`,
+        `translate(${bowX} ${bowY}) rotate(${mix(-22 - 12 * swing + 10 * crouch + 20 * wrist, 10, ready) + 14 * rest - 7 * pose.grip})`,
       );
-      right.setAttribute(
-        'd',
-        `M${shoulder} ${top + 3}L${mix(shoulder + 9 - 4 * sin(stride), 84 + 6 * stroke, ready)} ${mix(top + 10, 35 + 4 * stroke + 8 * rest, ready)}L${bowX} ${bowY}`,
-      );
+      const jointX = mix(elbowX, 84 + 6 * stroke, ready);
+      const jointY = mix(elbowY, 35 + 4 * stroke + 8 * rest, ready);
+      const arm = limb(armX, armY, jointX, jointY, bowX, bowY, 'arm');
+      right.setAttribute('d', arm);
+      fitSleeve(sleeve, armX, armY, jointX, jointY);
       Array.from(notes).forEach((note, i) => {
         const p = ((t * tempo) / 6 + i / 3) % 1;
         note.setAttribute(
@@ -242,36 +614,34 @@
       });
     }
 
-    let lastFrame = -1,
-      elapsed = 0,
+    let elapsed = 0,
       previous = 0,
       request = 0,
       visible = false;
     const finished = () => elapsed >= endTime * 1000;
-    const seated = () => elapsed >= performanceStart * 1000;
+
     function tick(now: number) {
-      if (previous) elapsed += now - previous;
-      previous = now;
-      if (finished()) {
-        draw(endTime);
-        return;
-      }
-      const frame = Math.floor(elapsed * 0.012);
-      if (frame !== lastFrame) {
-        draw(frame / 12);
-        lastFrame = frame;
+      // A suspended browser can also leave a long gap without a visibility event.
+      const delta = previous ? Math.min(now - previous, 100) : 0;
+      // Idle motion needs fewer redraws than the walk and performance.
+      if (!finished() || !previous || delta >= 32) {
+        elapsed += delta;
+        previous = now;
+        draw(elapsed / 1000, delta / 1000);
       }
       request = requestAnimationFrame(tick);
     }
     function update() {
       cancelAnimationFrame(request);
       previous = 0;
-      if (reduced.matches || finished()) {
+      if (!firstJump) return;
+      if (reduced.matches) {
         draw(endTime);
         return;
       }
-      if (visible) request = requestAnimationFrame(tick);
+      if (visible && !document.hidden) request = requestAnimationFrame(tick);
     }
+    document.addEventListener('visibilitychange', update);
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
@@ -280,37 +650,69 @@
       if (!reduced.matches) draw(Math.min(endTime, elapsed / 1000));
       update();
     });
-    update();
-    // React to the pointer even after the animation clock has stopped.
-    function look(direction: number | null) {
-      if (reduced.matches || gaze === direction) return;
-      gaze = direction;
-      if (seated()) drawFace();
+    function milestones() {
+      return [
+        0,
+        firstJump.start - prepare,
+        firstJump.start,
+        firstJump.landing,
+        secondJump.start,
+        secondJump.landing,
+        secondJump.resume,
+        arrival,
+      ];
     }
-    function follow(event: PointerEvent) {
-      if (event.pointerType === 'touch' || reduced.matches) return;
-      const rect = cellist.getBoundingClientRect();
-      look(
-        Math.max(
-          -1,
-          Math.min(1, ((event.clientX - rect.left) / rect.width - 0.625) * 4),
-        ),
-      );
+    function layout() {
+      const before = firstJump && milestones();
+      if (!measure()) return;
+      if (before) {
+        // Preserve progress within each walk and jump. From pickup onward,
+        // only the time relative to arrival matters.
+        const time = elapsed / 1000;
+        const after = milestones();
+        const next = before.findIndex((mark) => mark > time);
+        if (next === -1) {
+          elapsed += (arrival - before[before.length - 1]) * 1000;
+        } else {
+          const start = before[next - 1];
+          const progress = (time - start) / (before[next] - start);
+          elapsed = mix(after[next - 1], after[next], progress) * 1000;
+        }
+      }
+      draw(reduced.matches ? endTime : elapsed / 1000);
+      track();
+      svg.style.visibility = 'visible';
+      update();
     }
-    cellist.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'touch' || reduced.matches) return;
-      follow(event);
-      eyes.animate(
-        [
-          { opacity: 1 },
-          { opacity: 0, offset: 0.3 },
-          { opacity: 0, offset: 0.7 },
-          { opacity: 1 },
-        ],
-        180,
-      );
+    layout();
+    const observer = new ResizeObserver(layout);
+    observer.observe(cellist);
+    observer.observe(svg);
+    document.fonts.ready.then(layout);
+
+    function track() {
+      if (!pointer) return;
+      const rect = svg.getBoundingClientRect();
+      const dx = pointer.x - rect.left - (rect.width * 100) / 160;
+      const dy = pointer.y - rect.top - (rect.width * 18) / 160;
+      const distance = Math.max(24, Math.hypot(dx, dy));
+      targetX = dx / distance;
+      targetY = dy / distance;
+      lastPointer = elapsed / 1000 - endTime;
+    }
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      pointer = { x: event.clientX, y: event.clientY };
+      track();
     });
-    cellist.addEventListener('pointermove', follow);
-    cellist.addEventListener('pointerleave', () => look(null));
+    window.addEventListener('scroll', track, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => {
+      if (!pointer) return;
+      pointer = null;
+      targetX = eyeX;
+      targetY = eyeY;
+      releaseAttention = attention;
+      lastPointer = elapsed / 1000 - endTime;
+    });
   }
 </script>
